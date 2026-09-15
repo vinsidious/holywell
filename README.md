@@ -9,8 +9,6 @@ An opinionated SQL formatter that implements [Simon Holywell's SQL Style Guide](
 
 **[Try it live in your browser](https://vinsidious.github.io/sqlriver/)**
 
-> **Formerly holywell.** The project was renamed to `sqlriver` in 2.0.0 at the style guide author's request; the `holywell` npm package is deprecated and now just re-exports `sqlriver`. Existing `.holywellrc.json` and `.holywellignore` files still work, but rename them to `.sqlriverrc.json` and `.sqlriverignore`.
-
 ## Why?
 
 The [SQL Style Guide](https://www.sqlstyle.guide/) is an excellent resource for writing readable, maintainable SQL, but no formatter existed to enforce it automatically. sqlriver was created to fill that gap -- a zero-dependency TypeScript formatter that faithfully implements the guide's river alignment and formatting conventions with minimal configuration.
