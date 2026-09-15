@@ -1,7 +1,7 @@
 {
-  "name": "holywell",
-  "version": "1.8.10",
-  "description": "Opinionated SQL formatter that implements Simon Holywell's sqlstyle.guide. Zero dependencies.",
+  "name": "sqlriver",
+  "version": "2.0.0",
+  "description": "Opinionated SQL formatter that implements the SQL Style Guide (sqlstyle.guide). Zero dependencies.",
   "sideEffects": false,
   "type": "module",
   "main": "dist/index.cjs",
@@ -14,17 +14,19 @@
       },
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./cli": "./dist/cli.cjs",
+    "./package.json": "./package.json"
   },
   "bin": {
-    "holywell": "dist/cli.cjs"
+    "sqlriver": "dist/cli.cjs"
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE",
     "CODE_OF_CONDUCT.md",
-    ".holywellrc.json.example"
+    ".sqlriverrc.json.example"
   ],
   "scripts": {
     "build": "tsup",
@@ -50,14 +52,14 @@
   "author": "Vince Coppola <vincecoppola@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vinsidious/holywell.git"
+    "url": "git+https://github.com/vinsidious/sqlriver.git"
   },
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://github.com/vinsidious/holywell",
+  "homepage": "https://vinsidious.github.io/sqlriver/",
   "bugs": {
-    "url": "https://github.com/vinsidious/holywell/issues"
+    "url": "https://github.com/vinsidious/sqlriver/issues"
   },
   "license": "MIT",
   "engines": {

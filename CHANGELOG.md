@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-09-15
+
+### Added
+
+- `sqlriver/cli` and `sqlriver/package.json` subpath exports. Requiring `sqlriver/cli` runs the CLI, which is how the deprecated `holywell` package forwards to it.
+
+### Changed
+
+- **Renamed the project from `holywell` to `sqlriver`**, at the request of the SQL Style Guide's author. Install `sqlriver` and uninstall `holywell`; the CLI binary, the npm package, and the pre-commit hook ids (`sqlriver`, `sqlriver-check`) all use the new name. See the [migration guide](docs/migration-guide.md#migrating-from-holywell-1x).
+- Config and ignore files are now `.sqlriverrc.json` and `.sqlriverignore`. When the new file is absent and the legacy `.holywellrc.json` or `.holywellignore` is present in the same location, it is still read and a one-line deprecation notice is printed to stderr. `--config <path>` continues to accept any path.
+- The `HOLYWELL_FORCE_FALLBACK_GLOB` environment variable is now `SQLRIVER_FORCE_FALLBACK_GLOB`; the old name is still honored.
+
+### Deprecated
+
+- The `holywell` npm package is deprecated and now only re-exports `sqlriver`. It will receive no further updates.
+
 ## [1.8.10] - 2026-02-13
 
 ### Changed
@@ -342,7 +358,10 @@ _No user-visible changes. Internal release for version alignment._
 - `.holywellignore` file support.
 - Zero runtime dependencies.
 
-[Unreleased]: https://github.com/vinsidious/holywell/compare/v1.8.8...HEAD
+[Unreleased]: https://github.com/vinsidious/sqlriver/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/vinsidious/sqlriver/compare/v1.8.10...v2.0.0
+[1.8.10]: https://github.com/vinsidious/sqlriver/compare/v1.8.9...v1.8.10
+[1.8.9]: https://github.com/vinsidious/sqlriver/compare/v1.8.8...v1.8.9
 [1.8.8]: https://github.com/vinsidious/holywell/compare/v1.8.7...v1.8.8
 [1.8.7]: https://github.com/vinsidious/holywell/compare/v1.8.6...v1.8.7
 [1.8.6]: https://github.com/vinsidious/holywell/compare/v1.8.5...v1.8.6

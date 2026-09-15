@@ -121,11 +121,11 @@ function dim(s: string): string {
 }
 
 // Injected at build time by tsup's `define` option from package.json.
-declare const __HOLYWELL_VERSION__: string | undefined;
+declare const __SQLRIVER_VERSION__: string | undefined;
 
 function readVersion(): string {
-  if (typeof __HOLYWELL_VERSION__ !== 'undefined') {
-    return __HOLYWELL_VERSION__;
+  if (typeof __SQLRIVER_VERSION__ !== 'undefined') {
+    return __SQLRIVER_VERSION__;
   }
   // Fallback for development (running via bun/ts-node without build)
   try {
@@ -139,15 +139,15 @@ function readVersion(): string {
 }
 
 function printHelp(): void {
-  console.log(`holywell - An opinionated SQL formatter
+  console.log(`sqlriver - An opinionated SQL formatter
 
-  holywell formats SQL using river alignment, following the
+  sqlriver formats SQL using river alignment, following the
   SQL style guide at https://www.sqlstyle.guide/. Keywords
   are right-aligned to form a "river" of whitespace, making
   queries easier to scan.
   Deterministic by design: defaults are opinionated, with optional project config.
 
-Usage: holywell [options] [file ...]
+Usage: sqlriver [options] [file ...]
 
   File arguments support glob patterns (e.g. **/*.sql).
 
@@ -171,8 +171,8 @@ Formatting:
 
 File selection:
   --ignore <pattern>    Exclude files matching glob pattern (repeatable)
-                        Also reads patterns from .holywellignore if present
-  --config <path>       Use an explicit config file (default: .holywellrc.json)
+                        Also reads patterns from .sqlriverignore if present
+  --config <path>       Use an explicit config file (default: .sqlriverrc.json)
   --stdin-filepath <p>  Path shown in error messages when reading stdin
 
 Output:
@@ -183,21 +183,21 @@ Output:
   --completion <shell>  Print shell completion script (bash|zsh|fish)
 
 Examples:
-  holywell query.sql
-  holywell --check --diff "db/**/*.sql"
-  holywell -w one.sql two.sql
-  holywell --write --ignore "migrations/**" "**/*.sql"
-  holywell --strict --check "**/*.sql"
-  holywell --dialect postgres --write "db/**/*.sql"
-  cat query.sql | holywell
-  cat query.sql | holywell --stdin-filepath query.sql
-  echo "SELECT 1;" | holywell
+  sqlriver query.sql
+  sqlriver --check --diff "db/**/*.sql"
+  sqlriver -w one.sql two.sql
+  sqlriver --write --ignore "migrations/**" "**/*.sql"
+  sqlriver --strict --check "**/*.sql"
+  sqlriver --dialect postgres --write "db/**/*.sql"
+  cat query.sql | sqlriver
+  cat query.sql | sqlriver --stdin-filepath query.sql
+  echo "SELECT 1;" | sqlriver
 
   # Pipe from another command
-  pg_dump mydb --schema-only | holywell
+  pg_dump mydb --schema-only | sqlriver
 
   # Pre-commit one-liner (exits 1 if any file needs formatting)
-  holywell --check $(git diff --cached --name-only -- '*.sql')
+  sqlriver --check $(git diff --cached --name-only -- '*.sql')
 
 Exit codes:
   0  Success (or all files already formatted with --check)
@@ -205,7 +205,7 @@ Exit codes:
   2  Parse or tokenize error
   3  Usage or I/O error
 
-Docs: https://github.com/vinsidious/holywell`);
+Docs: https://github.com/vinsidious/sqlriver`);
 }
 
 function parseColorModeArg(value: string): ColorMode {
@@ -453,27 +453,27 @@ function renderCompletionScript(shell: 'bash' | 'zsh' | 'fish'): string {
   const joined = options.join(' ');
 
   if (shell === 'bash') {
-    return `# bash completion for holywell
-_holywell_completions() {
+    return `# bash completion for sqlriver
+_sqlriver_completions() {
   local cur="\${COMP_WORDS[COMP_CWORD]}"
   COMPREPLY=( $(compgen -W "${joined}" -- "$cur") )
 }
-complete -F _holywell_completions holywell`;
+complete -F _sqlriver_completions sqlriver`;
   }
 
   if (shell === 'zsh') {
     const quoted = options.map(opt => `'${opt}'`).join(' ');
-    return `#compdef holywell
-_holywell_completions() {
+    return `#compdef sqlriver
+_sqlriver_completions() {
   local -a opts
   opts=(${quoted})
-  _describe 'holywell option' opts
+  _describe 'sqlriver option' opts
 }
-compdef _holywell_completions holywell`;
+compdef _sqlriver_completions sqlriver`;
   }
 
-  return `# fish completion for holywell
-${options.map(opt => `complete -c holywell -f -a '${opt}'`).join('\n')}`;
+  return `# fish completion for sqlriver
+${options.map(opt => `complete -c sqlriver -f -a '${opt}'`).join('\n')}`;
 }
 
 const GLOB_CHARS = /[*?{\[]/;
@@ -510,7 +510,9 @@ function isDirectoryPath(filepath: string): boolean {
 // Cap total file count from glob expansion to prevent runaway matches
 const MAX_GLOB_FILES = 10_000;
 const MAX_GLOB_SCAN_ENTRIES = 200_000;
-const FORCE_FALLBACK_GLOB = process.env.HOLYWELL_FORCE_FALLBACK_GLOB === '1';
+const FORCE_FALLBACK_GLOB =
+  process.env.SQLRIVER_FORCE_FALLBACK_GLOB === '1' ||
+  process.env.HOLYWELL_FORCE_FALLBACK_GLOB === '1';
 
 function extractLiteralGlobPrefix(pattern: string): string {
   const wildcardIndex = pattern.search(/[*?[{]/);
@@ -740,8 +742,14 @@ type IgnoreGlobToken =
 
 const MAX_IGNORE_PATTERN_LENGTH = 1024;
 const MAX_DOUBLE_STAR_SEGMENTS = 10;
-const IGNORE_FILE_NAME = '.holywellignore';
-const CONFIG_FILE_NAME = '.holywellrc.json';
+const IGNORE_FILE_NAME = '.sqlriverignore';
+const CONFIG_FILE_NAME = '.sqlriverrc.json';
+const LEGACY_IGNORE_FILE_NAME = '.holywellignore';
+const LEGACY_CONFIG_FILE_NAME = '.holywellrc.json';
+
+function warnDeprecatedFileName(legacyName: string, currentName: string): void {
+  console.error(`sqlriver: ${legacyName} is deprecated; rename it to ${currentName}`);
+}
 
 function validateIgnorePattern(pattern: string, source: string): void {
   if (pattern.includes('../')) {
@@ -792,7 +800,7 @@ function tokenizeIgnorePattern(pattern: string): IgnoreGlobToken[] {
   return tokens;
 }
 
-function readIgnorePatternsFromFile(ignoreFilePath: string): string[] {
+function readIgnorePatternsFromFile(ignoreFilePath: string, sourceName: string): string[] {
   const fileContent = readFileSync(ignoreFilePath, 'utf8');
   const patterns: string[] = [];
   for (const rawLine of fileContent.split(/\r?\n/)) {
@@ -802,25 +810,37 @@ function readIgnorePatternsFromFile(ignoreFilePath: string): string[] {
     if (!normalized) continue;
     if (normalized.length > MAX_IGNORE_PATTERN_LENGTH) {
       throw new CLIUsageError(
-        `${IGNORE_FILE_NAME} contains a pattern that is too long (${normalized.length} > ${MAX_IGNORE_PATTERN_LENGTH})`
+        `${sourceName} contains a pattern that is too long (${normalized.length} > ${MAX_IGNORE_PATTERN_LENGTH})`
       );
     }
-    validateIgnorePattern(normalized, IGNORE_FILE_NAME);
+    validateIgnorePattern(normalized, sourceName);
     patterns.push(normalized);
   }
   return patterns;
 }
 
-function loadIgnorePatterns(cwd: string): string[] {
-  const ignoreFilePath = join(cwd, IGNORE_FILE_NAME);
+/** Returns null when the file does not exist; throws CLIUsageError on any other failure. */
+function tryLoadIgnorePatterns(cwd: string, sourceName: string): string[] | null {
   try {
-    return readIgnorePatternsFromFile(ignoreFilePath);
+    return readIgnorePatternsFromFile(join(cwd, sourceName), sourceName);
   } catch (err) {
     const ioErr = err as NodeJS.ErrnoException;
-    if (ioErr?.code === 'ENOENT') return [];
+    if (ioErr?.code === 'ENOENT') return null;
     if (err instanceof CLIUsageError) throw err;
-    throw new CLIUsageError(`Failed to read ${IGNORE_FILE_NAME}: ${ioErr?.message ?? String(err)}`);
+    throw new CLIUsageError(`Failed to read ${sourceName}: ${ioErr?.message ?? String(err)}`);
   }
+}
+
+function loadIgnorePatterns(cwd: string): string[] {
+  const current = tryLoadIgnorePatterns(cwd, IGNORE_FILE_NAME);
+  if (current !== null) return current;
+
+  const legacy = tryLoadIgnorePatterns(cwd, LEGACY_IGNORE_FILE_NAME);
+  if (legacy !== null) {
+    warnDeprecatedFileName(LEGACY_IGNORE_FILE_NAME, IGNORE_FILE_NAME);
+    return legacy;
+  }
+  return [];
 }
 
 function validateConfigShape(raw: unknown, sourcePath: string): CLIConfigFile {
@@ -879,26 +899,42 @@ function validateConfigShape(raw: unknown, sourcePath: string): CLIConfigFile {
   return cfg;
 }
 
-function loadConfig(cwd: string, explicitPath: string | null): CLIConfigFile {
-  const configPath = explicitPath ? resolve(cwd, explicitPath) : join(cwd, CONFIG_FILE_NAME);
+/** Returns null when the file does not exist; throws CLIUsageError on any other failure. */
+function tryReadConfigFile(configPath: string, sourceLabel: string): CLIConfigFile | null {
   try {
     const content = readFileSync(configPath, 'utf8');
     const parsed = JSON.parse(content) as unknown;
-    return validateConfigShape(parsed, explicitPath ? configPath : CONFIG_FILE_NAME);
+    return validateConfigShape(parsed, sourceLabel);
   } catch (err) {
     const ioErr = err as NodeJS.ErrnoException;
-    if (ioErr?.code === 'ENOENT') {
-      if (explicitPath) {
-        throw new CLIUsageError(`Config file not found: ${configPath}`);
-      }
-      return {};
-    }
+    if (ioErr?.code === 'ENOENT') return null;
     if (err instanceof CLIUsageError) throw err;
     if (err instanceof SyntaxError) {
-      throw new CLIUsageError(`Invalid JSON in ${explicitPath ? configPath : CONFIG_FILE_NAME}: ${err.message}`);
+      throw new CLIUsageError(`Invalid JSON in ${sourceLabel}: ${err.message}`);
     }
-    throw new CLIUsageError(`Failed to read ${explicitPath ? configPath : CONFIG_FILE_NAME}: ${ioErr?.message ?? String(err)}`);
+    throw new CLIUsageError(`Failed to read ${sourceLabel}: ${ioErr?.message ?? String(err)}`);
   }
+}
+
+function loadConfig(cwd: string, explicitPath: string | null): CLIConfigFile {
+  if (explicitPath) {
+    const configPath = resolve(cwd, explicitPath);
+    const config = tryReadConfigFile(configPath, configPath);
+    if (config === null) {
+      throw new CLIUsageError(`Config file not found: ${configPath}`);
+    }
+    return config;
+  }
+
+  const current = tryReadConfigFile(join(cwd, CONFIG_FILE_NAME), CONFIG_FILE_NAME);
+  if (current !== null) return current;
+
+  const legacy = tryReadConfigFile(join(cwd, LEGACY_CONFIG_FILE_NAME), LEGACY_CONFIG_FILE_NAME);
+  if (legacy !== null) {
+    warnDeprecatedFileName(LEGACY_CONFIG_FILE_NAME, CONFIG_FILE_NAME);
+    return legacy;
+  }
+  return {};
 }
 
 function matchGlobTokens(path: string, tokens: IgnoreGlobToken[]): boolean {
@@ -1028,7 +1064,7 @@ function validateWritePath(file: string): string | null {
 // This prevents partial writes from corrupting the original file.
 function atomicWriteFileSync(file: string, content: string | Buffer, mode?: number): void {
   const suffix = randomBytes(8).toString('hex');
-  const tmpFile = `${file}.holywell.${suffix}.tmp`;
+  const tmpFile = `${file}.sqlriver.${suffix}.tmp`;
   try {
     if (typeof content === 'string') {
       writeFileSync(tmpFile, content, mode === undefined ? 'utf-8' : { encoding: 'utf-8', mode });
@@ -1490,7 +1526,7 @@ function main(): void {
       console.error(`Loaded ${fileIgnorePatterns.length} pattern(s) from ${IGNORE_FILE_NAME}`);
     }
 
-    // Apply .holywellignore and --ignore patterns
+    // Apply .sqlriverignore and --ignore patterns
     if (allIgnorePatterns.length > 0 && expandedFiles.length > 0) {
       expandedFiles = expandedFiles.filter(f => !matchesAnyIgnorePattern(f, allIgnorePatterns));
     }

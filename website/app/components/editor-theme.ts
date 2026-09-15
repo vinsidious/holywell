@@ -48,6 +48,7 @@ const baseTheme = EditorView.theme(
     '.cm-lineNumbers .cm-gutterElement': {
       padding: '0 8px 0 0',
       minWidth: '32px',
+      lineHeight: '1.7',
     },
     '&.cm-focused': {
       outline: 'none',
@@ -147,4 +148,4 @@ const highlightStyle = HighlightStyle.define([
   { tag: t.strong, fontWeight: 'bold' },
 ]);
 
-export const holywellTheme = [baseTheme, syntaxHighlighting(highlightStyle)];
+export const sqlriverTheme = [baseTheme, syntaxHighlighting(highlightStyle)];

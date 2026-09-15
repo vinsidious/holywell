@@ -133,7 +133,7 @@ export interface FormatOptions {
  *
  * @example
  * ```typescript
- * import { formatSQL } from 'holywell';
+ * import { formatSQL } from 'sqlriver';
  *
  * formatSQL('select id, name from users where active = true;');
  * // =>

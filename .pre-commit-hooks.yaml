@@ -1,15 +1,15 @@
-- id: holywell
-  name: holywell
-  description: Format SQL files with holywell
-  entry: npx holywell --write
+- id: sqlriver
+  name: sqlriver
+  description: Format SQL files with sqlriver
+  entry: npx sqlriver --write
   language: node
   types: [sql]
   pass_filenames: true
 
-- id: holywell-check
-  name: holywell (check only)
+- id: sqlriver-check
+  name: sqlriver (check only)
   description: Check SQL formatting without modifying files
-  entry: npx holywell --check
+  entry: npx sqlriver --check
   language: node
   types: [sql]
   pass_filenames: true

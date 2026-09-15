@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="sqlriver">
+  <rect width="64" height="64" rx="10" fill="#050505"/>
+  <g fill="#ffffff">
+    <rect x="6"  y="8"  width="21" height="10" rx="2"/>
+    <rect x="16" y="27" width="11" height="10" rx="2"/>
+    <rect x="11" y="46" width="16" height="10" rx="2"/>
+    <rect x="35" y="8"  width="15" height="10" rx="2"/>
+    <rect x="35" y="27" width="23" height="10" rx="2"/>
+    <rect x="35" y="46" width="10" height="10" rx="2"/>
+  </g>
+</svg>

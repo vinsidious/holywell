@@ -8,11 +8,11 @@ import {
   useRef,
   type ChangeEvent,
 } from 'react';
-import { formatSQL, type DialectName } from '@/lib/holywell';
+import { formatSQL, type DialectName } from '@/lib/sqlriver';
 import dynamic from 'next/dynamic';
 import { sql } from '@codemirror/lang-sql';
 import { EditorView } from '@codemirror/view';
-import { holywellTheme } from './editor-theme';
+import { sqlriverTheme } from './editor-theme';
 import {
   DEFAULT_DIALECT,
   DIALECT_OPTIONS,
@@ -41,14 +41,14 @@ export function Playground() {
   const codeMirrorDialect = CODEMIRROR_DIALECTS[dialect];
 
   const extensions = useMemo(
-    () => [sql({ dialect: codeMirrorDialect }), ...holywellTheme],
+    () => [sql({ dialect: codeMirrorDialect }), ...sqlriverTheme],
     [codeMirrorDialect],
   );
 
   const outputExtensions = useMemo(
     () => [
       sql({ dialect: codeMirrorDialect }),
-      ...holywellTheme,
+      ...sqlriverTheme,
       EditorView.editable.of(false),
     ],
     [codeMirrorDialect],

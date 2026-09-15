@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { MarkdownContent } from '../../components/markdown-content';
 
 export const metadata: Metadata = {
-  title: 'Integrations — holywell',
+  title: 'Integrations — sqlriver',
 };
 
 export default function IntegrationsPage() {

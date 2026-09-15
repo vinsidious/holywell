@@ -3,6 +3,8 @@ import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
 import { CopyMarkdown } from './copy-markdown';
 
+const BASE_PATH = '/sqlriver';
+
 const components: Components = {
   h1: ({ children, ...props }) => (
     <h1
@@ -34,9 +36,19 @@ const components: Components = {
     </p>
   ),
   a: ({ children, href, ...props }) => {
-    // Transform relative links to ../README.md into /docs route
-    const resolvedHref = href?.replace(/^\.\.\/README\.md(#.*)?$/, '/docs$1') ?? href;
-    const isExternal = resolvedHref?.startsWith('http://') || resolvedHref?.startsWith('https://');
+    // Transform relative links to ../README.md into the docs route
+    let resolvedHref =
+      href?.replace(/^\.\.\/README\.md(#.*)?$/, '/docs$1') ?? href;
+    const isExternal =
+      resolvedHref?.startsWith('http://') ||
+      resolvedHref?.startsWith('https://');
+    // Site-internal absolute links must carry the deployed base path and a
+    // trailing slash, since the export has no server-side redirects.
+    if (resolvedHref?.startsWith('/') && !resolvedHref.startsWith(BASE_PATH)) {
+      const [routePath, hash] = resolvedHref.split('#');
+      const normalized = routePath.endsWith('/') ? routePath : `${routePath}/`;
+      resolvedHref = `${BASE_PATH}${normalized}${hash ? `#${hash}` : ''}`;
+    }
     return (
       <a
         href={resolvedHref}
@@ -142,7 +154,7 @@ const components: Components = {
 export function MarkdownContent({ content }: { content: string }) {
   return (
     <div className="relative">
-      <div className="absolute top-0 right-0">
+      <div className="mb-5 flex justify-end md:absolute md:top-0 md:right-0 md:mb-0">
         <CopyMarkdown content={content} />
       </div>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>

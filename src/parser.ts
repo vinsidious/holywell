@@ -138,7 +138,7 @@ export interface ParseOptions {
   /**
    * SQL dialect selection or custom profile.
    *
-   * When omitted, holywell defaults to the built-in PostgreSQL profile.
+   * When omitted, sqlriver defaults to the built-in PostgreSQL profile.
    */
   dialect?: SQLDialect;
 
@@ -164,7 +164,7 @@ export interface ParseRecoveryContext {
  *
  * @example
  * ```typescript
- * import { parse, ParseError } from 'holywell';
+ * import { parse, ParseError } from 'sqlriver';
  *
  * try {
  *   parse('SELECT FROM;', { recover: false });
@@ -228,7 +228,7 @@ export class MaxDepthError extends ParseError {
  * - **Strict mode**: parsing failures throw a {@link ParseError}.
  *
  * @example
- * import { tokenize, Parser } from 'holywell';
+ * import { tokenize, Parser } from 'sqlriver';
  *
  * const tokens = tokenize('SELECT 1; SELECT 2;');
  * const parser = new Parser(tokens);
@@ -6183,7 +6183,7 @@ export class Parser {
  *   of recovery mode).
  *
  * @example
- * import { parse } from 'holywell';
+ * import { parse } from 'sqlriver';
  *
  * const ast = parse('SELECT id, name FROM users WHERE active = TRUE;');
  * // ast[0].type === 'select'

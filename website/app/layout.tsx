@@ -19,31 +19,48 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+const BASE_PATH = '/sqlriver';
+const SITE_URL = 'https://vinsidious.github.io/sqlriver/';
+const OG_IMAGE = `${SITE_URL}og.png`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://holywell.sh'),
-  title: 'holywell — SQL Formatter',
+  metadataBase: new URL(SITE_URL),
+  title: 'sqlriver — SQL Formatter',
   description:
     'Zero-config SQL formatter with river alignment. Format SQL in your browser.',
+  manifest: `${BASE_PATH}/site.webmanifest`,
+  icons: {
+    icon: [
+      { url: `${BASE_PATH}/icon.svg`, type: 'image/svg+xml' },
+      { url: `${BASE_PATH}/favicon-32x32.png`, sizes: '32x32', type: 'image/png' },
+      { url: `${BASE_PATH}/favicon-16x16.png`, sizes: '16x16', type: 'image/png' },
+      { url: `${BASE_PATH}/favicon.ico`, sizes: 'any' },
+    ],
+    apple: [
+      { url: `${BASE_PATH}/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
-    title: 'holywell — SQL Formatter',
+    title: 'sqlriver — SQL Formatter',
     description:
       'Zero-config SQL formatter with river alignment. Format SQL in your browser.',
     type: 'website',
+    url: SITE_URL,
     images: [
       {
-        url: '/og.png',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'holywell — Zero-config SQL formatter with river alignment',
+        alt: 'sqlriver — Zero-config SQL formatter with river alignment',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'holywell — SQL Formatter',
+    title: 'sqlriver — SQL Formatter',
     description:
       'Zero-config SQL formatter with river alignment. Format SQL in your browser.',
-    images: ['/og.png'],
+    images: [OG_IMAGE],
   },
 };
 

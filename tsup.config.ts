@@ -12,7 +12,7 @@ export default defineConfig([
     clean: true,
     outDir: 'dist',
     define: {
-      '__HOLYWELL_VERSION__': JSON.stringify(version),
+      '__SQLRIVER_VERSION__': JSON.stringify(version),
     },
   },
   {
@@ -24,7 +24,7 @@ export default defineConfig([
       js: '#!/usr/bin/env node',
     },
     define: {
-      '__HOLYWELL_VERSION__': JSON.stringify(version),
+      '__SQLRIVER_VERSION__': JSON.stringify(version),
     },
   },
 ]);

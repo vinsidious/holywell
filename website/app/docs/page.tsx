@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { MarkdownContent } from '../components/markdown-content';
 
 export const metadata: Metadata = {
-  title: 'Documentation — holywell',
+  title: 'Documentation — sqlriver',
 };
 
 function getReadmeContent(): string {

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-const INSTALL_CMD = 'npm i holywell';
+const INSTALL_CMD = 'npm install sqlriver';
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
@@ -37,7 +37,7 @@ export function Footer() {
 
         <div className="flex items-center gap-5 text-[11px] text-zinc-600">
           <a
-            href="https://github.com/vinsidious/holywell"
+            href="https://github.com/vinsidious/sqlriver"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-200 hover:text-zinc-300"
@@ -45,7 +45,7 @@ export function Footer() {
             GitHub
           </a>
           <a
-            href="https://www.npmjs.com/package/holywell"
+            href="https://www.npmjs.com/package/sqlriver"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-200 hover:text-zinc-300"

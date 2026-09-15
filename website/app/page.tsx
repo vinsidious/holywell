@@ -4,7 +4,7 @@ import { Playground } from './components/playground';
 import { CopyInstall } from './components/copy-install';
 
 export const metadata: Metadata = {
-  title: 'holywell — Beautiful, Readable SQL',
+  title: 'sqlriver — Beautiful, Readable SQL',
   description:
     'SQL formatter that makes your queries beautiful and readable. Format SQL instantly in your browser with PostgreSQL-first, broad multi-dialect support.',
 };
@@ -18,10 +18,10 @@ export default function HomePage() {
           {/* Heading */}
           <div className="animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-bold text-white font-mono tracking-tighter">
-              holywell
+              sqlriver
             </h1>
             <span className="mt-2 inline-block rounded-full border border-brand/20 bg-brand/[0.06] px-2.5 py-0.5 font-mono text-xs text-brand">
-              v{process.env.NEXT_PUBLIC_HOLYWELL_VERSION}
+              v{process.env.NEXT_PUBLIC_SQLRIVER_VERSION}
             </span>
           </div>
 

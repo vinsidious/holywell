@@ -17,7 +17,7 @@ export function Nav() {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="group">
           <span className="font-mono text-sm font-semibold text-zinc-200 tracking-tight transition-colors duration-200 group-hover:text-white">
-            holywell
+            sqlriver
           </span>
         </Link>
 
@@ -44,7 +44,7 @@ export function Nav() {
           <div className="ml-3 h-4 w-px bg-white/[0.06]" />
 
           <a
-            href="https://github.com/vinsidious/holywell"
+            href="https://github.com/vinsidious/sqlriver"
             target="_blank"
             rel="noopener noreferrer"
             className="ml-3 text-zinc-600 transition-colors duration-200 hover:text-zinc-300"

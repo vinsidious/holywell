@@ -4,7 +4,7 @@ import { tokenize, TokenizeError } from '../src/tokenizer';
 import { parse, ParseError } from '../src/parser';
 
 /**
- * Adversarial edge case tests for holywell.
+ * Adversarial edge case tests for sqlriver.
  * These tests aim to find crash, incorrect output, or silent data loss scenarios.
  */
 

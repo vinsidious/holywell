@@ -1,13 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import type { Metadata } from 'next';
-import type { DialectName } from '@/lib/holywell';
+import type { DialectName } from '@/lib/sqlriver';
 import { ExamplesViewer } from '../components/examples-viewer';
 
 export const metadata: Metadata = {
-  title: 'Examples — holywell',
+  title: 'Examples — sqlriver',
   description:
-    'See what holywell-formatted SQL looks like across PostgreSQL, ANSI, MySQL, and SQL Server dialects.',
+    'See what sqlriver-formatted SQL looks like across PostgreSQL, ANSI, MySQL, and SQL Server dialects.',
 };
 
 const DIALECT_FILES: readonly { dialect: DialectName; filename: string }[] = [
@@ -35,7 +35,7 @@ export default function ExamplesPage() {
           </h1>
           <p className="mt-2 text-sm text-zinc-500 max-w-2xl">
             Comprehensive formatted output for each supported dialect. Select a
-            dialect to see how holywell transforms dense, unformatted SQL into
+            dialect to see how sqlriver transforms dense, unformatted SQL into
             clean, readable queries.
           </p>
         </div>

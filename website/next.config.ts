@@ -10,9 +10,13 @@ const rootPkg = JSON.parse(
 );
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  basePath: '/sqlriver',
+  trailingSlash: true,
+  images: { unoptimized: true },
   outputFileTracingRoot: path.resolve(__dirname, '..'),
   env: {
-    NEXT_PUBLIC_HOLYWELL_VERSION: rootPkg.version,
+    NEXT_PUBLIC_SQLRIVER_VERSION: rootPkg.version,
   },
 };
 

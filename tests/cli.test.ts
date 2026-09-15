@@ -104,7 +104,7 @@ describe('cli flags and UX', () => {
   });
 
   it('returns parse exit code 2 with a clean message', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'broken.sql');
     writeFileSync(file, "SELECT 'broken", 'utf8');
     const res = runCli([file]);
@@ -113,7 +113,7 @@ describe('cli flags and UX', () => {
   });
 
   it('reads UTF-16LE SQL files with BOM', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'utf16le.sql');
     const raw = Buffer.concat([
       Buffer.from([0xff, 0xfe]),
@@ -130,7 +130,7 @@ describe('cli flags and UX', () => {
   });
 
   it('reads UTF-16BE SQL files with BOM', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'utf16be.sql');
     const le = Buffer.from('select 1;', 'utf16le');
     const be = Buffer.from(le);
@@ -156,7 +156,7 @@ describe('cli flags and UX', () => {
   });
 
   it('preserves UTF-16LE files without BOM when writing', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'utf16le-nobom.sql');
     writeFileSync(file, Buffer.from('select 1;', 'utf16le'));
 
@@ -170,7 +170,7 @@ describe('cli flags and UX', () => {
   });
 
   it('supports --check with normalized edge whitespace', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'normalized.sql');
     writeFileSync(file, '\n\nSELECT 1;\n', 'utf8');
     const res = runCli(['--check', file]);
@@ -178,7 +178,7 @@ describe('cli flags and UX', () => {
   });
 
   it('supports --diff output when --check fails', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'diff.sql');
     writeFileSync(file, 'select 1;', 'utf8');
     const res = runCli(['--check', '--diff', file]);
@@ -189,7 +189,7 @@ describe('cli flags and UX', () => {
   });
 
   it('handles large divergent files with --check --diff without crashing', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'large-diff.sql');
     const lines = Array.from({ length: 4500 }, (_, i) => `select ${i} as value_${i};`);
     writeFileSync(file, lines.join('\n'), 'utf8');
@@ -201,7 +201,7 @@ describe('cli flags and UX', () => {
   });
 
   it('supports --write for in-place formatting', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -215,7 +215,7 @@ describe('cli flags and UX', () => {
   it('preserves file mode bits when writing', () => {
     if (process.platform === 'win32') return;
 
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'mode.sql');
     writeFileSync(file, 'select 1;', 'utf8');
     chmodSync(file, 0o755);
@@ -231,7 +231,7 @@ describe('cli flags and UX', () => {
   });
 
   it('preserves CRLF line endings when writing', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'windows.sql');
     writeFileSync(file, 'select 1;\r\nselect 2;\r\n', 'utf8');
 
@@ -243,7 +243,7 @@ describe('cli flags and UX', () => {
   });
 
   it('treats CRLF-formatted multi-statement files as formatted in --check mode', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'formatted-crlf.sql');
     writeFileSync(file, 'SELECT 1;\r\n\r\nSELECT 2;\r\n', 'utf8');
 
@@ -252,7 +252,7 @@ describe('cli flags and UX', () => {
   });
 
   it('supports --dry-run preview without writing changes', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const file = join(dir, 'preview.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -263,7 +263,7 @@ describe('cli flags and UX', () => {
   });
 
   it('handles multiple file arguments', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-cli-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-cli-'));
     const fileA = join(dir, 'a.sql');
     const fileB = join(dir, 'b.sql');
     writeFileSync(fileA, 'select 1;', 'utf8');
@@ -281,7 +281,7 @@ describe('cli flags and UX', () => {
 
 describe('glob pattern expansion', () => {
   it('expands *.sql glob patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-glob-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-glob-'));
     writeFileSync(join(dir, 'a.sql'), 'select 1;', 'utf8');
     writeFileSync(join(dir, 'b.sql'), 'select 2;', 'utf8');
     writeFileSync(join(dir, 'c.txt'), 'not sql', 'utf8');
@@ -296,7 +296,7 @@ describe('glob pattern expansion', () => {
   });
 
   it('expands **/*.sql recursive glob patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-glob-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-glob-'));
     const sub = join(dir, 'sub');
     mkdirSync(sub);
     writeFileSync(join(dir, 'top.sql'), 'select 1;', 'utf8');
@@ -308,14 +308,14 @@ describe('glob pattern expansion', () => {
   });
 
   it('errors on non-matching glob pattern with clear message', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-glob-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-glob-'));
     const res = runCli([join(dir, '*.sql')]);
     expect(res.code).toBe(1);
     expect(res.err).toContain('No files matched pattern');
   });
 
   it('ignores directory matches from glob expansion', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-glob-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-glob-'));
     mkdirSync(join(dir, 'folder.sql'));
     writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
 
@@ -326,7 +326,7 @@ describe('glob pattern expansion', () => {
   });
 
   it('fallback glob matcher continues past early non-matching files', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-glob-fallback-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-glob-fallback-'));
     const noisyDir = join(dir, 'a-noise');
     const targetDir = join(dir, 'z-target');
     mkdirSync(noisyDir);
@@ -338,7 +338,7 @@ describe('glob pattern expansion', () => {
     }
     writeFileSync(join(targetDir, 'match.sql'), 'select 1;', 'utf8');
 
-    const res = runCli(['--write', '**/*.sql'], dir, { HOLYWELL_FORCE_FALLBACK_GLOB: '1' });
+    const res = runCli(['--write', '**/*.sql'], dir, { SQLRIVER_FORCE_FALLBACK_GLOB: '1' });
     expect(res.code).toBe(0);
     expect(readFileSync(join(targetDir, 'match.sql'), 'utf8')).toBe('SELECT 1;\n');
   }, 30000);
@@ -346,7 +346,7 @@ describe('glob pattern expansion', () => {
 
 describe('--list-different flag', () => {
   it('prints only filenames that need formatting', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ld-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ld-'));
     const clean = join(dir, 'clean.sql');
     const dirty = join(dir, 'dirty.sql');
     writeFileSync(clean, 'SELECT 1;\n', 'utf8');
@@ -358,7 +358,7 @@ describe('--list-different flag', () => {
   });
 
   it('exits 0 when all files are already formatted', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ld-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ld-'));
     const file = join(dir, 'ok.sql');
     writeFileSync(file, 'SELECT 1;\n', 'utf8');
 
@@ -368,7 +368,7 @@ describe('--list-different flag', () => {
   });
 
   it('supports -l shorthand', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ld-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ld-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -386,7 +386,7 @@ describe('--list-different flag', () => {
 
 describe('--no-color flag', () => {
   it('accepts --no-color without error', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-nc-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-nc-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'SELECT 1;\n', 'utf8');
 
@@ -395,7 +395,7 @@ describe('--no-color flag', () => {
   });
 
   it('does not emit ANSI codes with --no-color', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-nc-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-nc-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -409,7 +409,7 @@ describe('--no-color flag', () => {
 
 describe('--color flag', () => {
   it('accepts --color=always and forces ANSI output', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-color-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-color-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -419,7 +419,7 @@ describe('--color flag', () => {
   });
 
   it('accepts --color never form and disables ANSI output', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-color-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-color-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -437,7 +437,7 @@ describe('--color flag', () => {
 
 describe('--verbose flag', () => {
   it('supports -v shorthand for verbose', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-verbose-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-verbose-'));
     const file = join(dir, 'a.sql');
     writeFileSync(file, 'SELECT 1;\n', 'utf8');
 
@@ -447,7 +447,7 @@ describe('--verbose flag', () => {
   });
 
   it('prints file progress to stderr', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-verbose-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-verbose-'));
     const fileA = join(dir, 'a.sql');
     const fileB = join(dir, 'b.sql');
     writeFileSync(fileA, 'select 1;', 'utf8');
@@ -465,7 +465,7 @@ describe('--verbose flag', () => {
   });
 
   it('prints singular form for 1 file', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-verbose-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-verbose-'));
     const file = join(dir, 'a.sql');
     writeFileSync(file, 'SELECT 1;\n', 'utf8');
 
@@ -478,7 +478,7 @@ describe('--verbose flag', () => {
 
 describe('--quiet flag', () => {
   it('suppresses normal output', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-quiet-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-quiet-'));
     const file = join(dir, 'q.sql');
     writeFileSync(file, 'select 1;', 'utf8');
 
@@ -489,7 +489,7 @@ describe('--quiet flag', () => {
   });
 
   it('still uses proper exit codes', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-quiet-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-quiet-'));
     const file = join(dir, 'ok.sql');
     writeFileSync(file, 'SELECT 1;\n', 'utf8');
 
@@ -507,7 +507,7 @@ describe('--quiet flag', () => {
 
 describe('--ignore flag', () => {
   it('excludes files matching ignore pattern', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignore-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignore-'));
     const migrations = join(dir, 'migrations');
     mkdirSync(migrations);
     writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
@@ -526,7 +526,7 @@ describe('--ignore flag', () => {
   });
 
   it('supports multiple --ignore patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignore-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignore-'));
     const vendor = join(dir, 'vendor');
     const migrations = join(dir, 'migrations');
     mkdirSync(vendor);
@@ -548,7 +548,7 @@ describe('--ignore flag', () => {
   });
 
   it('supports ? wildcard in ignore patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignore-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignore-'));
     const keep = join(dir, 'keep.sql');
     const skipSingle = join(dir, 'skip1.sql');
     const skipDouble = join(dir, 'skip10.sql');
@@ -580,12 +580,12 @@ describe('--ignore flag', () => {
   });
 });
 
-describe('.holywellignore support', () => {
-  it('loads ignore patterns from .holywellignore in cwd', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignorefile-'));
+describe('.sqlriverignore support', () => {
+  it('loads ignore patterns from .sqlriverignore in cwd', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignorefile-'));
     const migrations = join(dir, 'migrations');
     mkdirSync(migrations);
-    writeFileSync(join(dir, '.holywellignore'), 'migrations/**\n', 'utf8');
+    writeFileSync(join(dir, '.sqlriverignore'), 'migrations/**\n', 'utf8');
     writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
     writeFileSync(join(migrations, 'v1.sql'), 'select 2;', 'utf8');
 
@@ -595,13 +595,13 @@ describe('.holywellignore support', () => {
     expect(readFileSync(join(migrations, 'v1.sql'), 'utf8')).toBe('select 2;');
   });
 
-  it('combines .holywellignore and --ignore patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignorefile-'));
+  it('combines .sqlriverignore and --ignore patterns', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignorefile-'));
     const migrations = join(dir, 'migrations');
     const vendor = join(dir, 'vendor');
     mkdirSync(migrations);
     mkdirSync(vendor);
-    writeFileSync(join(dir, '.holywellignore'), 'migrations/**\n', 'utf8');
+    writeFileSync(join(dir, '.sqlriverignore'), 'migrations/**\n', 'utf8');
     writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
     writeFileSync(join(migrations, 'v1.sql'), 'select 2;', 'utf8');
     writeFileSync(join(vendor, 'v2.sql'), 'select 3;', 'utf8');
@@ -651,8 +651,8 @@ describe('--help flag', () => {
     expect(res.out).toContain('--color');
     expect(res.out).toContain('--completion');
     expect(res.out).toContain('--max-input-size');
-    expect(res.out).toContain('.holywellignore');
-    expect(res.out).toContain('.holywellrc.json');
+    expect(res.out).toContain('.sqlriverignore');
+    expect(res.out).toContain('.sqlriverrc.json');
   });
 });
 
@@ -660,13 +660,13 @@ describe('--completion flag', () => {
   it('prints bash completion script', () => {
     const res = runCli(['--completion', 'bash']);
     expect(res.code).toBe(0);
-    expect(res.out).toContain('complete -F _holywell_completions holywell');
+    expect(res.out).toContain('complete -F _sqlriver_completions sqlriver');
   });
 
   it('prints zsh completion script', () => {
     const res = runCli(['--completion', 'zsh']);
     expect(res.code).toBe(0);
-    expect(res.out).toContain('#compdef holywell');
+    expect(res.out).toContain('#compdef sqlriver');
   });
 
   it('rejects invalid completion shell', () => {
@@ -676,12 +676,87 @@ describe('--completion flag', () => {
   });
 });
 
-describe('.holywellrc.json config support', () => {
+describe('legacy holywell config and ignore file fallback', () => {
+  const longSql = 'SELECT customer_identifier, product_identifier, order_identifier, shipment_identifier FROM very_long_table_name;';
+  const deprecationLine = 'sqlriver: .holywellrc.json is deprecated; rename it to .sqlriverrc.json';
+  const ignoreDeprecationLine = 'sqlriver: .holywellignore is deprecated; rename it to .sqlriverignore';
+
+  it('honors .sqlriverrc.json without any deprecation warning', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-legacy-config-'));
+    writeFileSync(join(dir, '.sqlriverrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
+    writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
+
+    const res = runCli(['q.sql'], dir);
+    expect(res.code).toBe(0);
+    expect(res.out).toContain('SELECT customer_identifier, product_identifier, order_identifier, shipment_identifier');
+    expect(res.err).not.toContain('deprecated');
+  });
+
+  it('honors .holywellrc.json and prints exactly one deprecation line to stderr', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-legacy-config-'));
+    writeFileSync(join(dir, '.holywellrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
+    writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
+
+    const res = runCli(['q.sql'], dir);
+    expect(res.code).toBe(0);
+    expect(res.out).toContain('SELECT customer_identifier, product_identifier, order_identifier, shipment_identifier');
+    expect(res.err.split('\n').filter(line => line === deprecationLine)).toHaveLength(1);
+  });
+
+  it('prefers .sqlriverrc.json over .holywellrc.json when both exist', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-legacy-config-'));
+    writeFileSync(join(dir, '.sqlriverrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
+    writeFileSync(join(dir, '.holywellrc.json'), JSON.stringify({ maxLineLength: 40 }) + '\n', 'utf8');
+    writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
+
+    const res = runCli(['q.sql'], dir);
+    expect(res.code).toBe(0);
+    expect(res.out).toContain('SELECT customer_identifier, product_identifier, order_identifier, shipment_identifier');
+    expect(res.err).not.toContain('deprecated');
+  });
+
+  it('honors .holywellignore and prints exactly one deprecation line to stderr', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-legacy-ignore-'));
+    const migrations = join(dir, 'migrations');
+    mkdirSync(migrations);
+    writeFileSync(join(dir, '.holywellignore'), 'migrations/**\n', 'utf8');
+    writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
+    writeFileSync(join(migrations, 'v1.sql'), 'select 2;', 'utf8');
+
+    const res = runCli(['--write', '**/*.sql'], dir);
+    expect(res.code).toBe(0);
+    expect(readFileSync(join(dir, 'query.sql'), 'utf8')).toBe('SELECT 1;\n');
+    expect(readFileSync(join(migrations, 'v1.sql'), 'utf8')).toBe('select 2;');
+    expect(res.err.split('\n').filter(line => line === ignoreDeprecationLine)).toHaveLength(1);
+  });
+
+  it('prefers .sqlriverignore over .holywellignore when both exist', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-legacy-ignore-'));
+    const migrations = join(dir, 'migrations');
+    const vendor = join(dir, 'vendor');
+    mkdirSync(migrations);
+    mkdirSync(vendor);
+    writeFileSync(join(dir, '.sqlriverignore'), 'migrations/**\n', 'utf8');
+    writeFileSync(join(dir, '.holywellignore'), 'vendor/**\n', 'utf8');
+    writeFileSync(join(dir, 'query.sql'), 'select 1;', 'utf8');
+    writeFileSync(join(migrations, 'v1.sql'), 'select 2;', 'utf8');
+    writeFileSync(join(vendor, 'v2.sql'), 'select 3;', 'utf8');
+
+    const res = runCli(['--write', '**/*.sql'], dir);
+    expect(res.code).toBe(0);
+    expect(readFileSync(join(dir, 'query.sql'), 'utf8')).toBe('SELECT 1;\n');
+    expect(readFileSync(join(migrations, 'v1.sql'), 'utf8')).toBe('select 2;');
+    expect(readFileSync(join(vendor, 'v2.sql'), 'utf8')).toBe('SELECT 3;\n');
+    expect(res.err).not.toContain('deprecated');
+  });
+});
+
+describe('.sqlriverrc.json config support', () => {
   const longSql = 'SELECT customer_identifier, product_identifier, order_identifier, shipment_identifier FROM very_long_table_name;';
 
-  it('loads maxLineLength from .holywellrc.json in cwd', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-config-'));
-    writeFileSync(join(dir, '.holywellrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
+  it('loads maxLineLength from .sqlriverrc.json in cwd', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-config-'));
+    writeFileSync(join(dir, '.sqlriverrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
     writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
 
     const res = runCli(['q.sql'], dir);
@@ -690,7 +765,7 @@ describe('.holywellrc.json config support', () => {
   });
 
   it('supports explicit --config path', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-config-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-config-'));
     writeFileSync(join(dir, 'custom-config.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
     writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
 
@@ -700,7 +775,7 @@ describe('.holywellrc.json config support', () => {
   });
 
   it('errors when explicit --config path does not exist', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-config-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-config-'));
     writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
 
     const res = runCli(['--config', 'missing.json', 'q.sql'], dir);
@@ -709,8 +784,8 @@ describe('.holywellrc.json config support', () => {
   });
 
   it('lets CLI flags override config values', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-config-'));
-    writeFileSync(join(dir, '.holywellrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-config-'));
+    writeFileSync(join(dir, '.sqlriverrc.json'), JSON.stringify({ maxLineLength: 140 }) + '\n', 'utf8');
     writeFileSync(join(dir, 'q.sql'), longSql, 'utf8');
 
     const res = runCli(['--max-line-length', '60', 'q.sql'], dir);
@@ -720,8 +795,8 @@ describe('.holywellrc.json config support', () => {
   });
 
   it('lets --max-input-size override config maxInputSize', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-config-'));
-    writeFileSync(join(dir, '.holywellrc.json'), JSON.stringify({ maxInputSize: 8 }) + '\n', 'utf8');
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-config-'));
+    writeFileSync(join(dir, '.sqlriverrc.json'), JSON.stringify({ maxInputSize: 8 }) + '\n', 'utf8');
     writeFileSync(join(dir, 'q.sql'), 'select 1;', 'utf8');
 
     const strictConfigRes = runCli(['q.sql'], dir);
@@ -736,11 +811,11 @@ describe('.holywellrc.json config support', () => {
 
 describe('symlink path validation', () => {
   it('rejects symlinks pointing outside CWD', () => {
-    const outsideDir = mkdtempSync(join(tmpdir(), 'holywell-symlink-outside-'));
+    const outsideDir = mkdtempSync(join(tmpdir(), 'sqlriver-symlink-outside-'));
     const target = join(outsideDir, 'secret.sql');
     writeFileSync(target, 'select 1;', 'utf8');
 
-    const workDir = mkdtempSync(join(tmpdir(), 'holywell-symlink-cwd-'));
+    const workDir = mkdtempSync(join(tmpdir(), 'sqlriver-symlink-cwd-'));
     const link = join(workDir, 'link.sql');
     symlinkSync(target, link);
 
@@ -752,11 +827,11 @@ describe('symlink path validation', () => {
   });
 
   it('rejects paths inside symlinked directories that point outside CWD', () => {
-    const outsideDir = mkdtempSync(join(tmpdir(), 'holywell-symlink-outside-dir-'));
+    const outsideDir = mkdtempSync(join(tmpdir(), 'sqlriver-symlink-outside-dir-'));
     const target = join(outsideDir, 'escaped.sql');
     writeFileSync(target, 'select 1;', 'utf8');
 
-    const workDir = mkdtempSync(join(tmpdir(), 'holywell-symlink-dir-cwd-'));
+    const workDir = mkdtempSync(join(tmpdir(), 'sqlriver-symlink-dir-cwd-'));
     const linkDir = join(workDir, 'linked');
     symlinkSync(outsideDir, linkDir);
 
@@ -783,16 +858,16 @@ describe('ignore pattern validation', () => {
   });
 
   it('accepts normal ignore patterns', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignore-val-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignore-val-'));
     writeFileSync(join(dir, 'query.sql'), 'SELECT 1;\n', 'utf8');
 
     const res = runCli(['--check', '--ignore', 'migrations/**', 'query.sql'], dir);
     expect(res.code).toBe(0);
   });
 
-  it('rejects .holywellignore pattern with ../ traversal', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignfile-val-'));
-    writeFileSync(join(dir, '.holywellignore'), '../../../etc/passwd\n', 'utf8');
+  it('rejects .sqlriverignore pattern with ../ traversal', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignfile-val-'));
+    writeFileSync(join(dir, '.sqlriverignore'), '../../../etc/passwd\n', 'utf8');
     writeFileSync(join(dir, 'query.sql'), 'SELECT 1;\n', 'utf8');
 
     const res = runCli(['--check', 'query.sql'], dir);
@@ -801,10 +876,10 @@ describe('ignore pattern validation', () => {
     expect(res.err).toContain('directory traversal');
   });
 
-  it('rejects .holywellignore pattern with excessive ** segments', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-ignfile-val-'));
+  it('rejects .sqlriverignore pattern with excessive ** segments', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-ignfile-val-'));
     const pattern = Array.from({ length: 12 }, () => '**').join('/');
-    writeFileSync(join(dir, '.holywellignore'), pattern + '\n', 'utf8');
+    writeFileSync(join(dir, '.sqlriverignore'), pattern + '\n', 'utf8');
     writeFileSync(join(dir, 'query.sql'), 'SELECT 1;\n', 'utf8');
 
     const res = runCli(['--check', 'query.sql'], dir);
@@ -815,7 +890,7 @@ describe('ignore pattern validation', () => {
 
 describe('recovery warnings on stderr', () => {
   it('emits recovery warnings even with --quiet', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-recover-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-recover-'));
     // This SQL has a statement the parser will struggle with, forcing recovery
     const sql = 'SELECT 1; GOBBLEDYGOOK NOT VALID SQL HERE; SELECT 2;';
     writeFileSync(join(dir, 'recover.sql'), sql, 'utf8');
@@ -828,7 +903,7 @@ describe('recovery warnings on stderr', () => {
   });
 
   it('returns parse-error exit code for malformed statements even when text contains @', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-recover-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-recover-'));
     writeFileSync(join(dir, 'recover.sql'), "SELECT ( FROM t WHERE email = 'a@b.com';", 'utf8');
 
     const res = runCli(['recover.sql'], dir);

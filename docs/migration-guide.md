@@ -1,12 +1,45 @@
 # Migration Guide
 
-Use this guide to roll out `holywell` across an existing codebase with minimal churn.
+Use this guide to roll out `sqlriver` across an existing codebase with minimal churn.
+
+## Migrating from holywell 1.x
+
+`holywell` was renamed to `sqlriver` in 2.0.0 at the SQL Style Guide author's request. Formatting behavior is unchanged; only the name is.
+
+Swap the package:
+
+```bash
+npm uninstall holywell
+npm install sqlriver
+```
+
+Rename your config and ignore files:
+
+```bash
+git mv .holywellrc.json .sqlriverrc.json
+git mv .holywellignore .sqlriverignore
+```
+
+The old names still work: when the new file is absent and the old one is present, `sqlriver` reads it and prints a one-line deprecation notice to stderr.
+
+Update the pre-commit hook repo and ids:
+
+```yaml
+repos:
+  - repo: https://github.com/vinsidious/sqlriver
+    rev: v2.0.0
+    hooks:
+      - id: sqlriver        # was: holywell
+      - id: sqlriver-check  # was: holywell-check
+```
+
+Update anything else that invokes the binary by name -- CI jobs (`npm install -g sqlriver`, `sqlriver --check`), npm scripts, editor format-on-save commands, and shell completions (`sqlriver --completion bash`). If you set `HOLYWELL_FORCE_FALLBACK_GLOB`, rename it to `SQLRIVER_FORCE_FALLBACK_GLOB`; the old name is still honored.
 
 ## 1) Understand the style model
 
-`holywell` is intentionally opinionated:
+`sqlriver` is intentionally opinionated:
 
-- Optional `.holywellrc.json` for operational settings (`maxLineLength`, `maxDepth`, `maxInputSize`, `maxTokenCount`, `dialect`, `strict`, `recover`)
+- Optional `.sqlriverrc.json` for operational settings (`maxLineLength`, `maxDepth`, `maxInputSize`, `maxTokenCount`, `dialect`, `strict`, `recover`)
 - No style toggles (indent/casing/alignment modes)
 - Deterministic output
 
@@ -14,7 +47,7 @@ Plan for one-time diffs when first applying formatting.
 
 ## 2) Known behavior changes
 
-Before you run `holywell` on existing SQL, understand what will change:
+Before you run `sqlriver` on existing SQL, understand what will change:
 
 ### Keywords become uppercase
 
@@ -42,7 +75,7 @@ Most databases (PostgreSQL, MySQL, SQL Server) treat unquoted identifiers as cas
 However, if your database or collation is configured to treat unquoted identifiers as case-sensitive (uncommon, but possible in some configurations), the ALL-CAPS lowercasing could change which table or column is referenced. In this case:
 
 1. Use quoted identifiers (`"MyTable"`) for any names that depend on specific casing
-2. Or run `holywell --check` first to preview changes before applying `--write`
+2. Or run `sqlriver --check` first to preview changes before applying `--write`
 
 ### What does NOT change
 
@@ -57,16 +90,16 @@ However, if your database or collation is configured to treat unquoted identifie
 Run in CI without writing changes:
 
 ```bash
-npx holywell --check "**/*.sql"
+npx sqlriver --check "**/*.sql"
 ```
 
 If your repo has generated/vendor SQL, exclude it first:
 
 ```bash
-npx holywell --check --ignore "vendor/**" --ignore "generated/**" "**/*.sql"
+npx sqlriver --check --ignore "vendor/**" --ignore "generated/**" "**/*.sql"
 ```
 
-Or define ignores once in `.holywellignore`:
+Or define ignores once in `.sqlriverignore`:
 
 ```text
 vendor/**
@@ -78,7 +111,7 @@ generated/**
 Use `--dry-run` to see what would change without modifying any files:
 
 ```bash
-npx holywell --dry-run "**/*.sql"
+npx sqlriver --dry-run "**/*.sql"
 ```
 
 This implies `--check --diff`, showing a unified diff for each file that would be reformatted.
@@ -88,9 +121,9 @@ This implies `--check --diff`, showing a unified diff for each file that would b
 Create a dedicated formatting commit:
 
 ```bash
-npx holywell --write "**/*.sql"
+npx sqlriver --write "**/*.sql"
 git add -A
-git commit -m "style: apply holywell"
+git commit -m "style: apply sqlriver"
 ```
 
 Keeping formatting separate from feature changes makes review and rollback easier.
@@ -100,13 +133,13 @@ Keeping formatting separate from feature changes makes review and rollback easie
 After baseline formatting, enforce check mode in CI:
 
 ```bash
-npx holywell --check "**/*.sql"
+npx sqlriver --check "**/*.sql"
 ```
 
 Useful companion flag for PR logs:
 
 ```bash
-npx holywell --check --list-different "**/*.sql"
+npx sqlriver --check --list-different "**/*.sql"
 ```
 
 ## 7) Add pre-commit guard
@@ -114,13 +147,13 @@ npx holywell --check --list-different "**/*.sql"
 Run only on staged SQL files:
 
 ```bash
-npx holywell --check $(git diff --cached --name-only -- '*.sql')
+npx sqlriver --check $(git diff --cached --name-only -- '*.sql')
 ```
 
 Or auto-fix staged files before commit:
 
 ```bash
-npx holywell --write $(git diff --cached --name-only -- '*.sql')
+npx sqlriver --write $(git diff --cached --name-only -- '*.sql')
 git add $(git diff --cached --name-only -- '*.sql')
 ```
 
@@ -140,7 +173,7 @@ Both the CLI and the `formatSQL` API default to recovery mode (`recover: true`).
 To make parse failures block CI:
 
 ```bash
-npx holywell --strict --check "**/*.sql"
+npx sqlriver --strict --check "**/*.sql"
 ```
 
 For custom tooling, pass `recover: false` to opt into strict mode.

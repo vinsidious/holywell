@@ -46,8 +46,8 @@ export type {
 } from './ast';
 
 // Injected at build time by tsup's `define` option from package.json.
-declare const __HOLYWELL_VERSION__: string | undefined;
+declare const __SQLRIVER_VERSION__: string | undefined;
 export const version: string =
-  typeof __HOLYWELL_VERSION__ !== 'undefined'
-    ? __HOLYWELL_VERSION__
+  typeof __SQLRIVER_VERSION__ !== 'undefined'
+    ? __SQLRIVER_VERSION__
     : '0.0.0-dev';

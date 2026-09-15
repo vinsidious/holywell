@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 
-const INSTALL_CMD = 'npm i holywell';
+const INSTALL_CMD = 'npm install sqlriver';
 
 export function CopyInstall() {
   const [copied, setCopied] = useState(false);

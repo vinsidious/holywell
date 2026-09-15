@@ -37,7 +37,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: holywell version
+      label: sqlriver version
       placeholder: 1.2.1
     validations:
       required: true

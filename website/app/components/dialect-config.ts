@@ -1,4 +1,4 @@
-import type { DialectName } from '@/lib/holywell';
+import type { DialectName } from '@/lib/sqlriver';
 import {
   PostgreSQL,
   StandardSQL,

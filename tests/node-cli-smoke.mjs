@@ -44,7 +44,7 @@ function runCli(args, cwd, input) {
 
 // 1) Glob expansion should work on Node runtimes without fs.globSync.
 {
-  const dir = mkdtempSync(join(tmpdir(), 'holywell-node-cli-glob-'));
+  const dir = mkdtempSync(join(tmpdir(), 'sqlriver-node-cli-glob-'));
   try {
     mkdirSync(join(dir, 'nested'));
     writeFileSync(join(dir, 'a.sql'), 'select 1;', 'utf8');
@@ -63,8 +63,8 @@ function runCli(args, cwd, input) {
 
 // 2) Writes through symlinked directories escaping CWD must be blocked.
 {
-  const outsideDir = mkdtempSync(join(tmpdir(), 'holywell-node-cli-outside-'));
-  const workDir = mkdtempSync(join(tmpdir(), 'holywell-node-cli-work-'));
+  const outsideDir = mkdtempSync(join(tmpdir(), 'sqlriver-node-cli-outside-'));
+  const workDir = mkdtempSync(join(tmpdir(), 'sqlriver-node-cli-work-'));
   try {
     const outsideFile = join(outsideDir, 'escaped.sql');
     writeFileSync(outsideFile, 'select 1;', 'utf8');
@@ -82,12 +82,53 @@ function runCli(args, cwd, input) {
 
 // 3) Explicit missing config must fail loudly.
 {
-  const dir = mkdtempSync(join(tmpdir(), 'holywell-node-cli-config-'));
+  const dir = mkdtempSync(join(tmpdir(), 'sqlriver-node-cli-config-'));
   try {
     writeFileSync(join(dir, 'q.sql'), 'SELECT 1;\n', 'utf8');
     const res = runCli(['--config', 'missing.json', 'q.sql'], dir);
     assert(res.code === 3, 'CLI returns usage/I/O error for missing explicit --config');
     assert(res.err.includes('Config file not found'), 'CLI prints explicit missing-config error');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// 4) The ./cli subpath export must run the CLI when required, not merely load a module.
+//    The deprecated `holywell` package is a shim that does exactly this.
+{
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+  const dir = mkdtempSync(join(tmpdir(), 'sqlriver-node-cli-export-'));
+  try {
+    mkdirSync(join(dir, 'node_modules'));
+    symlinkSync(repoRoot, join(dir, 'node_modules', 'sqlriver'), 'dir');
+    writeFileSync(join(dir, 'shim.cjs'), "require('sqlriver/cli');\n", 'utf8');
+    writeFileSync(join(dir, 'q.sql'), 'select id, name from users;', 'utf8');
+
+    const proc = spawnSync(process.execPath, [join(dir, 'shim.cjs'), 'q.sql'], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+    assert(proc.status === 0, "require('sqlriver/cli') exits cleanly");
+    assert(
+      (proc.stdout ?? '').includes('SELECT id, name'),
+      "require('sqlriver/cli') runs the CLI on load"
+    );
+
+    const versionProc = spawnSync(process.execPath, [join(dir, 'shim.cjs'), '--version'], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+    assert(
+      (versionProc.stdout ?? '').trim().length > 0 && versionProc.status === 0,
+      "require('sqlriver/cli') forwards argv to the CLI"
+    );
+
+    const pkgProc = spawnSync(
+      process.execPath,
+      ['-e', "process.stdout.write(require('sqlriver/package.json').name)"],
+      { cwd: dir, encoding: 'utf8' }
+    );
+    assert(pkgProc.stdout === 'sqlriver', 'sqlriver/package.json subpath export resolves');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

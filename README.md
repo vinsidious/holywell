@@ -1,17 +1,19 @@
-# holywell
+# sqlriver
 
-[![npm version](https://img.shields.io/npm/v/holywell)](https://www.npmjs.com/package/holywell)
-[![npm downloads](https://img.shields.io/npm/dm/holywell)](https://www.npmjs.com/package/holywell)
-[![license](https://img.shields.io/npm/l/holywell)](https://github.com/vinsidious/holywell/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/vinsidious/holywell/ci.yml?branch=main&label=CI)](https://github.com/vinsidious/holywell/actions)
+[![npm version](https://img.shields.io/npm/v/sqlriver)](https://www.npmjs.com/package/sqlriver)
+[![npm downloads](https://img.shields.io/npm/dm/sqlriver)](https://www.npmjs.com/package/sqlriver)
+[![license](https://img.shields.io/npm/l/sqlriver)](https://github.com/vinsidious/sqlriver/blob/main/LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/vinsidious/sqlriver/ci.yml?branch=main&label=CI)](https://github.com/vinsidious/sqlriver/actions)
 
 An opinionated SQL formatter that implements [Simon Holywell's SQL Style Guide](https://www.sqlstyle.guide/). It faithfully applies the guide's formatting rules -- including river alignment, keyword uppercasing, and consistent indentation -- to produce deterministic, readable SQL with minimal configuration.
 
-**[Try it live in your browser at holywell.sh](https://holywell.sh)**
+**[Try it live in your browser](https://vinsidious.github.io/sqlriver/)**
+
+> **Formerly holywell.** The project was renamed to `sqlriver` in 2.0.0 at the style guide author's request; the `holywell` npm package is deprecated and now just re-exports `sqlriver`. Existing `.holywellrc.json` and `.holywellignore` files still work, but rename them to `.sqlriverrc.json` and `.sqlriverignore`.
 
 ## Why?
 
-The [SQL Style Guide](https://www.sqlstyle.guide/) is an excellent resource for writing readable, maintainable SQL, but no formatter existed to enforce it automatically. holywell was created to fill that gap -- a zero-dependency TypeScript formatter that faithfully implements the guide's river alignment and formatting conventions with minimal configuration.
+The [SQL Style Guide](https://www.sqlstyle.guide/) is an excellent resource for writing readable, maintainable SQL, but no formatter existed to enforce it automatically. sqlriver was created to fill that gap -- a zero-dependency TypeScript formatter that faithfully implements the guide's river alignment and formatting conventions with minimal configuration.
 
 ```sql
 SELECT e.name,
@@ -36,29 +38,29 @@ SELECT e.name,
 Requires Node.js 18 or later.
 
 ```bash
-npm install holywell
+npm install sqlriver
 ```
 
 ### CLI Usage
 
 ```bash
 # Format a file
-npx holywell query.sql
+npx sqlriver query.sql
 
 # Format all SQL files
-npx holywell "**/*.sql"
+npx sqlriver "**/*.sql"
 
 # Check formatting (CI mode)
-npx holywell --check "**/*.sql"
+npx sqlriver --check "**/*.sql"
 
 # Format in place
-npx holywell --write "**/*.sql"
+npx sqlriver --write "**/*.sql"
 ```
 
 ### Programmatic Usage
 
 ```typescript
-import { formatSQL } from 'holywell';
+import { formatSQL } from 'sqlriver';
 
 const formatted = formatSQL('select id, name from users where active = true;');
 // Output:
@@ -70,7 +72,7 @@ const formatted = formatSQL('select id, name from users where active = true;');
 ## Table of Contents
 
 - [What it does](#what-it-does)
-- [When NOT to use holywell](#when-not-to-use-holywell)
+- [When NOT to use sqlriver](#when-not-to-use-sqlriver)
 - [SQL Dialect Support](#sql-dialect-support)
 - [CLI Reference](#cli-reference)
 - [API Guide](#api-guide)
@@ -182,15 +184,15 @@ SELECT name,
   FROM accounts;
 ```
 
-## When NOT to use holywell
+## When NOT to use sqlriver
 
-- **You need highly configurable style output** -- holywell intentionally does not expose style knobs for indentation strategy, keyword casing, or alignment mode. If you need full style customization, use [sql-formatter](https://github.com/sql-formatter-org/sql-formatter) or [prettier-plugin-sql](https://github.com/JounQin/prettier-plugin-sql).
-- **You need full procedural-language AST rewriting** -- holywell formats SQL and supports many procedural/script syntaxes, but it does not build full PL/pgSQL / PL/SQL / T-SQL procedural ASTs for semantic rewrites.
-- **You need a language server** -- holywell is a formatter, not a linter or LSP. It does not provide diagnostics, completions, or semantic analysis.
+- **You need highly configurable style output** -- sqlriver intentionally does not expose style knobs for indentation strategy, keyword casing, or alignment mode. If you need full style customization, use [sql-formatter](https://github.com/sql-formatter-org/sql-formatter) or [prettier-plugin-sql](https://github.com/JounQin/prettier-plugin-sql).
+- **You need full procedural-language AST rewriting** -- sqlriver formats SQL and supports many procedural/script syntaxes, but it does not build full PL/pgSQL / PL/SQL / T-SQL procedural ASTs for semantic rewrites.
+- **You need a language server** -- sqlriver is a formatter, not a linter or LSP. It does not provide diagnostics, completions, or semantic analysis.
 
 ## SQL Dialect Support
 
-holywell ships four selectable dialect profiles: **ansi**, **postgres**, **mysql**, and **tsql**. These profiles control keyword recognition, clause boundaries, and statement-handler behavior during tokenization and parsing. PostgreSQL is the default when no dialect is specified.
+sqlriver ships four selectable dialect profiles: **ansi**, **postgres**, **mysql**, and **tsql**. These profiles control keyword recognition, clause boundaries, and statement-handler behavior during tokenization and parsing. PostgreSQL is the default when no dialect is specified.
 
 Syntax from other database engines (Oracle, SQLite, Snowflake, ClickHouse, BigQuery, Exasol, DB2, H2) may work through the existing profiles -- typically `ansi` or `postgres` -- rather than via dedicated dialect configurations. The tokenizer and parser handle many vendor-specific patterns (hierarchical queries, q-quoted strings, numbered parameters, etc.), but there is no `--dialect oracle` or `--dialect snowflake` flag. If you work primarily with one of these engines, use whichever built-in profile is the closest match and validate the output with `--check`.
 
@@ -212,7 +214,7 @@ If you rely heavily on vendor extensions not covered by a built-in profile, run 
 Choose a built-in dialect profile explicitly when formatting:
 
 ```typescript
-import { formatSQL } from 'holywell';
+import { formatSQL } from 'sqlriver';
 
 const formatted = formatSQL(sql, {
   dialect: 'postgres', // ansi | postgres | mysql | tsql
@@ -244,7 +246,7 @@ const formatted = formatSQL(sql, {
 
 ### Pass-Through Model and Strict Mode
 
-holywell supports statements through a mix of:
+sqlriver supports statements through a mix of:
 
 - Structured AST parsing (deep formatting)
 - Keyword-normalized pass-through for unmodeled statement families
@@ -254,7 +256,7 @@ holywell supports statements through a mix of:
 
 ## Style Guide
 
-This formatter implements the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/). Key principles from the guide that holywell enforces:
+This formatter implements the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/). Key principles from the guide that sqlriver enforces:
 
 - **River alignment** -- Clause/logical keywords are right-aligned to a per-statement river width derived from the longest top-level aligned keyword
 - **Keyword uppercasing** -- Reserved words like `SELECT`, `FROM`, `WHERE` are uppercased
@@ -275,8 +277,8 @@ If "river alignment" and opinionated defaults aren't your vibe, these tools migh
 
 ### Configuration philosophy
 
-holywell keeps style deterministic by design: no indentation/casing style matrix, no formatter presets.
-It does support a focused optional config file (`.holywellrc.json`) for operational settings:
+sqlriver keeps style deterministic by design: no indentation/casing style matrix, no formatter presets.
+It does support a focused optional config file (`.sqlriverrc.json`) for operational settings:
 
 - `maxLineLength`
 - `maxDepth`
@@ -288,15 +290,15 @@ It does support a focused optional config file (`.holywellrc.json`) for operatio
 
 CLI flags still override config values.
 
-A starter config is available at `.holywellrc.json.example`.
+A starter config is available at `.sqlriverrc.json.example`.
 
 ## CLI Reference
 
 ```
-Usage: holywell [options] [file ...]
+Usage: sqlriver [options] [file ...]
 ```
 
-File arguments support glob patterns (e.g. `**/*.sql`). By default, `holywell query.sql` prints formatted output to **stdout**. Use `--write` to modify files in place.
+File arguments support glob patterns (e.g. `**/*.sql`). By default, `sqlriver query.sql` prints formatted output to **stdout**. Use `--write` to modify files in place.
 
 ### Flags
 
@@ -327,7 +329,7 @@ File arguments support glob patterns (e.g. `**/*.sql`). By default, `holywell qu
 | Flag | Description |
 |------|-------------|
 | `--ignore <pattern>` | Exclude files matching glob pattern (repeatable) |
-| `--config <path>` | Use an explicit config file (default: `.holywellrc.json`) |
+| `--config <path>` | Use an explicit config file (default: `.sqlriverrc.json`) |
 | `--stdin-filepath <p>` | Path shown in error messages when reading stdin |
 
 **Output:**
@@ -346,51 +348,51 @@ The `--color` flag controls ANSI color output. In `auto` mode (the default), col
 
 ```bash
 # Format a file (prints to stdout by default)
-npx holywell query.sql
+npx sqlriver query.sql
 
 # Format a file in place
-npx holywell --write query.sql
+npx sqlriver --write query.sql
 
 # Format from stdin
-cat query.sql | npx holywell
+cat query.sql | npx sqlriver
 
 # Check if a file is already formatted (exits non-zero if not)
-npx holywell --check query.sql
+npx sqlriver --check query.sql
 
 # List files that would change (useful in CI)
-npx holywell --list-different "src/**/*.sql"
-npx holywell -l "migrations/*.sql"
+npx sqlriver --list-different "src/**/*.sql"
+npx sqlriver -l "migrations/*.sql"
 
 # Strict mode: fail on unparseable SQL instead of passing through
-npx holywell --strict --check "**/*.sql"
+npx sqlriver --strict --check "**/*.sql"
 
 # Select SQL dialect explicitly
-npx holywell --dialect postgres --write query.sql
+npx sqlriver --dialect postgres --write query.sql
 
 # Tune output width
-npx holywell --max-line-length 100 query.sql
+npx sqlriver --max-line-length 100 query.sql
 
 # Use project config
-npx holywell --config .holywellrc.json --check "**/*.sql"
+npx sqlriver --config .sqlriverrc.json --check "**/*.sql"
 
 # Ignore files (can repeat --ignore)
-npx holywell --check --ignore "migrations/**" "**/*.sql"
+npx sqlriver --check --ignore "migrations/**" "**/*.sql"
 
-# Or store ignore patterns in .holywellignore (one pattern per line)
-npx holywell --check "**/*.sql"
+# Or store ignore patterns in .sqlriverignore (one pattern per line)
+npx sqlriver --check "**/*.sql"
 
 # Generate shell completion
-npx holywell --completion bash
-npx holywell --completion zsh
-npx holywell --completion fish
+npx sqlriver --completion bash
+npx sqlriver --completion zsh
+npx sqlriver --completion fish
 
 # Pipe patterns
-pbpaste | npx holywell | pbcopy          # Format clipboard (macOS)
-pg_dump mydb --schema-only | npx holywell > schema.sql
-echo "select 1" | npx holywell
+pbpaste | npx sqlriver | pbcopy          # Format clipboard (macOS)
+pg_dump mydb --schema-only | npx sqlriver > schema.sql
+echo "select 1" | npx sqlriver
 ```
 
-When present, `.holywellignore` is read from the current working directory and combined with any `--ignore` flags.
+When present, `.sqlriverignore` is read from the current working directory and combined with any `--ignore` flags.
 
 **CLI exit codes:**
 
@@ -406,7 +408,7 @@ When present, `.holywellignore` is read from the current working directory and c
 ### Basic Usage
 
 ```typescript
-import { formatSQL } from 'holywell';
+import { formatSQL } from 'sqlriver';
 
 const formatted = formatSQL('SELECT * FROM users;');
 ```
@@ -435,7 +437,7 @@ const formatted = formatSQL(sql, {
 Opt into strict mode to throw on parse errors:
 
 ```typescript
-import { formatSQL, ParseError } from 'holywell';
+import { formatSQL, ParseError } from 'sqlriver';
 
 try {
   formatSQL(sql, { recover: false });
@@ -461,7 +463,7 @@ formatSQL(sql, { maxInputSize: 5_000_000 }); // 5MB limit (default: 10MB)
 ### Low-Level Access
 
 ```typescript
-import { tokenize, parse, formatStatements, visitAst } from 'holywell';
+import { tokenize, parse, formatStatements, visitAst } from 'sqlriver';
 
 // Tokenize SQL into a token stream
 const tokens = tokenize(sql);
@@ -485,7 +487,7 @@ visitAst(ast, {
 ### Error Types
 
 ```typescript
-import { formatSQL, TokenizeError, ParseError, MaxDepthError, FormatterError } from 'holywell';
+import { formatSQL, TokenizeError, ParseError, MaxDepthError, FormatterError } from 'sqlriver';
 
 try {
   const result = formatSQL(input);
@@ -546,13 +548,13 @@ const formatted = formatSQL(sql, {
 The library exports a `version` string constant:
 
 ```typescript
-import { version } from 'holywell';
+import { version } from 'sqlriver';
 console.log(version); // e.g. "1.8.6"
 ```
 
 ### Custom Dialect Profiles
 
-For advanced use cases such as building custom dialect integrations, holywell exports the four built-in dialect profile constants and the resolver function:
+For advanced use cases such as building custom dialect integrations, sqlriver exports the four built-in dialect profile constants and the resolver function:
 
 ```typescript
 import {
@@ -561,7 +563,7 @@ import {
   POSTGRES_PROFILE,
   MYSQL_PROFILE,
   TSQL_PROFILE,
-} from 'holywell';
+} from 'sqlriver';
 
 // Resolve a dialect name to its profile
 const profile = resolveDialectProfile('postgres');
@@ -591,13 +593,13 @@ SQL Text -> Tokenizer -> Parser -> AST -> Formatter -> Formatted SQL
 2. **Parser** (`src/parser.ts`) -- Builds an AST from the token stream
 3. **Formatter** (`src/formatter.ts`) -- Walks the AST and produces formatted output
 
-The key formatting concept is the **river**. For each statement, holywell derives a river width from the longest top-level aligned keyword in that statement (for example, `RETURNING` can widen DML alignment). Clause/logical keywords are then right-aligned to that width so content starts in a consistent column. Nested blocks may use their own derived widths. This approach comes directly from the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/).
+The key formatting concept is the **river**. For each statement, sqlriver derives a river width from the longest top-level aligned keyword in that statement (for example, `RETURNING` can widen DML alignment). Clause/logical keywords are then right-aligned to that width so content starts in a consistent column. Nested blocks may use their own derived widths. This approach comes directly from the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/).
 
 ## Edge Cases & Behavior
 
 ### Long Lines
 
-holywell targets 80-column output by default and supports `maxLineLength` (CLI flag or config file). It does not break individual tokens (identifiers, string literals), so single-token lines can still exceed the configured width.
+sqlriver targets 80-column output by default and supports `maxLineLength` (CLI flag or config file). It does not break individual tokens (identifiers, string literals), so single-token lines can still exceed the configured width.
 
 ### Comment Preservation
 
@@ -615,29 +617,29 @@ Formatting is idempotent: `formatSQL(formatSQL(x)) === formatSQL(x)` for all val
 
 **Q: Can I change the indentation style or keyword casing?**
 
-No. Style output is intentionally fixed. holywell provides operational configuration (line length, strictness/safety), not style customization.
+No. Style output is intentionally fixed. sqlriver provides operational configuration (line length, strictness/safety), not style customization.
 
-**Q: What happens with SQL syntax holywell doesn't understand?**
+**Q: What happens with SQL syntax sqlriver doesn't understand?**
 
 `formatSQL` uses recovery mode by default: unsupported or unparseable statements are passed through as-is. Use `--strict` (CLI) or `recover: false` (API) to throw on parse errors instead.
 
-**Q: How fast is holywell?**
+**Q: How fast is sqlriver?**
 
 Throughput varies by statement complexity: ~6,000 simple statements/sec or ~5,500 complex statements/sec when formatting individually, and higher in batch mode (multiple statements in a single `formatSQL` call). A typical migration file formats in under 10ms.
 
-**Q: Does holywell modify SQL semantics?**
+**Q: Does sqlriver modify SQL semantics?**
 
-No. holywell changes whitespace, uppercases SQL keywords, lowercases ALL-CAPS unquoted identifiers (mixed-case identifiers and projection aliases are preserved), and normalizes alias syntax (e.g., inserting AS). Quoted identifiers and string literals are preserved exactly. The semantic meaning is preserved.
+No. sqlriver changes whitespace, uppercases SQL keywords, lowercases ALL-CAPS unquoted identifiers (mixed-case identifiers and projection aliases are preserved), and normalizes alias syntax (e.g., inserting AS). Quoted identifiers and string literals are preserved exactly. The semantic meaning is preserved.
 
-**Q: Does holywell respect `.editorconfig`?**
+**Q: Does sqlriver respect `.editorconfig`?**
 
-No. holywell does not read `.editorconfig`. It does read `.holywellrc.json` (or `--config`) for operational settings, but style output remains deterministic.
+No. sqlriver does not read `.editorconfig`. It does read `.sqlriverrc.json` (or `--config`) for operational settings, but style output remains deterministic.
 
 **Q: Can I customize the river width?**
 
 Not directly. River width is derived automatically from statement structure. You can influence wrapping via `maxLineLength`, but keyword alignment behavior itself is fixed.
 
-**Q: Does holywell work with MySQL / SQL Server / SQLite / Oracle?**
+**Q: Does sqlriver work with MySQL / SQL Server / SQLite / Oracle?**
 
 MySQL and SQL Server (T-SQL) have dedicated selectable profiles (`--dialect mysql`, `--dialect tsql`) with tailored keyword sets and statement handlers. Oracle and SQLite do not have their own `--dialect` flag, but common syntax patterns from these engines (hierarchical queries, q-quoted strings, numbered parameters, INSERT OR, etc.) are recognized by the tokenizer and parser when using the `ansi` or `postgres` profile. Snowflake, ClickHouse, BigQuery, and others are handled similarly. See [SQL Dialect Support](#sql-dialect-support) for the current matrix.
 
@@ -645,8 +647,8 @@ MySQL and SQL Server (T-SQL) have dedicated selectable profiles (`--dialect mysq
 
 - [Integrations](docs/integrations.md) -- Pre-commit hooks, CI pipelines, and editor setup recipes
 - [Architecture](docs/architecture.md) -- Internal pipeline and design decisions
-- [Style Guide Mapping](docs/style-guide.md) -- How holywell maps to each rule in the Simon Holywell SQL Style Guide
-- [Migration Guide](docs/migration-guide.md) -- Rolling out holywell in existing codebases with minimal churn
+- [Style Guide Mapping](docs/style-guide.md) -- How sqlriver maps to each rule in the Simon Holywell SQL Style Guide
+- [Migration Guide](docs/migration-guide.md) -- Rolling out sqlriver in existing codebases with minimal churn
 - [Contributing](CONTRIBUTING.md) -- Development setup, running tests, and submitting changes
 - [Changelog](CHANGELOG.md) -- Release history
 
@@ -670,7 +672,7 @@ bun run build
 
 ## Performance
 
-holywell has zero runtime dependencies and formats SQL through a single tokenize-parse-format pass. Throughput varies by statement complexity: ~6,000 simple statements/sec or ~5,500 complex statements/sec when formatting individually, and higher in batch mode. Input is bounded by default size limits to prevent excessive memory use on untrusted input.
+sqlriver has zero runtime dependencies and formats SQL through a single tokenize-parse-format pass. Throughput varies by statement complexity: ~6,000 simple statements/sec or ~5,500 complex statements/sec when formatting individually, and higher in batch mode. Input is bounded by default size limits to prevent excessive memory use on untrusted input.
 
 ## Limitations
 

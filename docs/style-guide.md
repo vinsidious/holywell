@@ -1,10 +1,10 @@
 # Style Guide Rule Mapping
 
-How holywell maps to the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/).
+How sqlriver maps to the [Simon Holywell SQL Style Guide](https://www.sqlstyle.guide/).
 
 ## Enforced Rules
 
-These rules are automatically applied by holywell on every format.
+These rules are automatically applied by sqlriver on every format.
 
 | Rule | Description |
 |------|-------------|
@@ -34,21 +34,21 @@ These rules are addressed but may not cover all edge cases.
 
 ## Not Enforced
 
-These guidelines from sqlstyle.guide are not enforced by holywell because they involve semantic or naming decisions that a formatter cannot reliably make.
+These guidelines from sqlstyle.guide are not enforced by sqlriver because they involve semantic or naming decisions that a formatter cannot reliably make.
 
 | Rule | Description | Reason |
 |------|-------------|--------|
 | Avoid `SELECT *` | Use explicit column lists | Semantic decision; the formatter preserves `SELECT *` as-is |
 | Table/column naming conventions | Avoid abbreviations, use snake_case, avoid reserved words as names | Naming is a design decision, not a formatting concern |
-| Correlation name rules | Use first letters of table name, avoid `AS` for column aliases | Naming convention; holywell preserves user-chosen aliases |
+| Correlation name rules | Use first letters of table name, avoid `AS` for column aliases | Naming convention; sqlriver preserves user-chosen aliases |
 | Uniform suffixes | Use `_id`, `_status`, `_date`, etc. | Schema design convention |
-| Query structure guidelines | Avoid vendor-specific syntax, use ANSI joins | holywell formats whatever syntax is used, including vendor extensions |
+| Query structure guidelines | Avoid vendor-specific syntax, use ANSI joins | sqlriver formats whatever syntax is used, including vendor extensions |
 
 ## Intentional Deviations
 
-holywell makes a small number of deliberate choices that differ from or extend sqlstyle.guide:
+sqlriver makes a small number of deliberate choices that differ from or extend sqlstyle.guide:
 
-| Deviation | holywell behavior | Rationale |
+| Deviation | sqlriver behavior | Rationale |
 |-----------|-------------------|-----------|
 | River width is per-statement | Each statement derives its own river width from its longest aligned keyword rather than using a fixed column | Produces tighter output for simple queries while accommodating wide keywords like `RETURNING` in DML |
-| Keyword uppercasing scope | holywell uppercases all recognized SQL keywords, including function-like keywords (`COALESCE`, `NULLIF`, `EXTRACT`, `CAST`, `COUNT`, etc.) and aggregate functions (`SUM`, `AVG`, `MAX`, `MIN`) | Consistent treatment of all reserved words |
+| Keyword uppercasing scope | sqlriver uppercases all recognized SQL keywords, including function-like keywords (`COALESCE`, `NULLIF`, `EXTRACT`, `CAST`, `COUNT`, etc.) and aggregate functions (`SUM`, `AVG`, `MAX`, `MIN`) | Consistent treatment of all reserved words |

@@ -1,0 +1,66 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        timeout-minutes: 5
+        with:
+          bun-version: "1.3.3"
+
+      - name: Install formatter dependencies
+        run: bun install --frozen-lockfile
+        timeout-minutes: 5
+
+      - name: Build formatter
+        run: bun run build
+        timeout-minutes: 5
+
+      - name: Install site dependencies
+        run: bun install --frozen-lockfile
+        working-directory: website
+        timeout-minutes: 5
+
+      - name: Build site
+        run: bun run build
+        working-directory: website
+        timeout-minutes: 10
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        timeout-minutes: 5
+        with:
+          path: website/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        timeout-minutes: 10

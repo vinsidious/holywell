@@ -62,7 +62,7 @@ export interface TokenizeOptions {
  *
  * @example
  * ```typescript
- * import { tokenize, TokenizeError } from 'holywell';
+ * import { tokenize, TokenizeError } from 'sqlriver';
  *
  * try {
  *   tokenize("SELECT 'unterminated");
@@ -490,7 +490,7 @@ function posToLineCol(lineOffsets: number[], pos: number): { line: number; colum
  *   exceeds the safety limit.
  *
  * @example
- * import { tokenize } from 'holywell';
+ * import { tokenize } from 'sqlriver';
  *
  * const tokens = tokenize('SELECT 1;');
  * // [

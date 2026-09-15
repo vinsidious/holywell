@@ -266,7 +266,7 @@ describe('GitHub corpus regression behaviors (2026-02-08)', () => {
   });
 
   it('exits non-zero when parser recovers from invalid statements', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'holywell-recover-'));
+    const dir = mkdtempSync(join(tmpdir(), 'sqlriver-recover-'));
     const res = runCliWithStdin([], 'SELECT 1; SELECT (1;', dir);
     expect(res.code).toBe(2);
     expect(res.err).toContain('Warning:');

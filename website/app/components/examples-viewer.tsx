@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useMemo, useCallback, type ChangeEvent } from 'react';
-import { formatSQL, type DialectName } from '@/lib/holywell';
+import { formatSQL, type DialectName } from '@/lib/sqlriver';
 import dynamic from 'next/dynamic';
 import { sql } from '@codemirror/lang-sql';
 import { EditorView } from '@codemirror/view';
-import { holywellTheme } from './editor-theme';
+import { sqlriverTheme } from './editor-theme';
 import {
   DEFAULT_DIALECT,
   DIALECT_OPTIONS,
@@ -32,7 +32,7 @@ export function ExamplesViewer({ examples }: ExamplesViewerProps) {
   const extensions = useMemo(
     () => [
       sql({ dialect: codeMirrorDialect }),
-      ...holywellTheme,
+      ...sqlriverTheme,
       EditorView.editable.of(false),
       EditorView.lineWrapping,
     ],
@@ -67,12 +67,12 @@ export function ExamplesViewer({ examples }: ExamplesViewerProps) {
       {/* Top accent line */}
       <div className="h-px bg-gradient-to-r from-transparent via-brand/30 to-transparent" />
 
-      <div className="flex items-center justify-between border-b border-white/[0.04] px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-white/[0.04] px-4 py-2.5">
         <span className="text-[11px] font-medium uppercase tracking-widest text-zinc-600">
           {showRaw ? 'Raw Input' : 'Formatted Output'}
         </span>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
           {/* Raw/Formatted toggle */}
           <button
             onClick={handleToggleRaw}
@@ -99,10 +99,10 @@ export function ExamplesViewer({ examples }: ExamplesViewerProps) {
           </button>
 
           {/* Dialect selector */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <label
               htmlFor="examples-dialect-select"
-              className="text-[10px] font-medium uppercase tracking-widest text-zinc-600"
+              className="shrink-0 text-[10px] font-medium uppercase tracking-widest text-zinc-600"
             >
               Dialect
             </label>
@@ -110,7 +110,7 @@ export function ExamplesViewer({ examples }: ExamplesViewerProps) {
               id="examples-dialect-select"
               value={dialect}
               onChange={handleDialectChange}
-              className="rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1 text-xs font-medium text-zinc-300 outline-none transition-all duration-200 hover:border-white/[0.12] focus:border-brand/30"
+              className="min-w-0 max-w-full rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1 text-xs font-medium text-zinc-300 outline-none transition-all duration-200 hover:border-white/[0.12] focus:border-brand/30"
             >
               {DIALECT_OPTIONS.map(option => (
                 <option

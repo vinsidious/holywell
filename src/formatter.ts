@@ -17,7 +17,7 @@ function getInExprList(expr: AST.InExprList): AST.Expression[] {
   return expr.values as AST.Expression[];
 }
 
-// The formatter walks the AST and produces formatted SQL per the Holywell style guide.
+// The formatter walks the AST and produces formatted SQL per the SQL style guide at sqlstyle.guide.
 // Key concept: "The River" — top-level clause keywords are right-aligned so content
 // starts at a consistent column position.
 

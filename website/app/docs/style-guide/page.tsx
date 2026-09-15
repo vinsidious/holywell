@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { MarkdownContent } from '../../components/markdown-content';
 
 export const metadata: Metadata = {
-  title: 'Style Guide — holywell',
+  title: 'Style Guide — sqlriver',
 };
 
 export default function StyleGuidePage() {
